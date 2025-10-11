@@ -22,6 +22,7 @@ const HomePage = () => {
   const [selectedColor, setSelectedColor] = useState('blue');
   const [loading, setLoading] = useState(true);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [selectedTask, setSelectedTask] = useState(null);
 
   useEffect(() => {
     fetchTasks();
