@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import axios from 'axios';
 import { Plus, CheckCircle2, Circle, Trash2, Clock, Menu } from 'lucide-react';
+import PomodoroTimer from '../components/PomodoroTimer';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
