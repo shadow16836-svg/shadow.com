@@ -256,6 +256,14 @@ const HomePage = () => {
           </button>
         )}
       </main>
+
+      {/* Pomodoro Timer Modal */}
+      {selectedTask && (
+        <PomodoroTimer
+          task={selectedTask}
+          onClose={() => setSelectedTask(null)}
+        />
+      )}
     </div>
   );
 };
