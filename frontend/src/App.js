@@ -55,6 +55,14 @@ function App() {
               </PrivateRoute>
             }
           />
+          <Route
+            path="/completed"
+            element={
+              <PrivateRoute>
+                <CompletedPage />
+              </PrivateRoute>
+            }
+          />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
