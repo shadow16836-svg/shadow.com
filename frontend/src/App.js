@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import AuthPage from "./pages/AuthPage";
 import HomePage from "./pages/HomePage";
+import CompletedPage from "./pages/CompletedPage";
 
 const PrivateRoute = ({ children }) => {
   const { user, loading } = useAuth();
