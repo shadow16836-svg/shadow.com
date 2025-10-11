@@ -139,21 +139,40 @@ const HomePage = () => {
               <div className={`w-1 h-12 rounded-full ${getColorClass(task.color_tag)}`}></div>
 
               {/* Task Content */}
-              <div className="flex-1">
+              <div 
+                className="flex-1 cursor-pointer"
+                onClick={() => setSelectedTask(task)}
+              >
                 <p className="text-gray-800 font-medium">{task.title}</p>
               </div>
 
               {/* Actions */}
               <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                 <button
-                  onClick={() => handleCompleteTask(task.id)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedTask(task);
+                  }}
+                  className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                  title="مؤقت التركيز"
+                >
+                  <Clock size={20} />
+                </button>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleCompleteTask(task.id);
+                  }}
                   className="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors"
                   title="إنجاز المهمة"
                 >
                   <CheckCircle2 size={20} />
                 </button>
                 <button
-                  onClick={() => handleDeleteTask(task.id)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleDeleteTask(task.id);
+                  }}
                   className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                   title="حذف المهمة"
                 >
