@@ -103,17 +103,35 @@ const HomePage = () => {
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <header className="bg-white shadow-sm">
-        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-800">FocusLog</h1>
-            <p className="text-sm text-gray-600">مرحباً، {user?.username}</p>
+        <div className="max-w-4xl mx-auto px-4 py-4">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h1 className="text-2xl font-bold text-gray-800">FocusLog</h1>
+              <p className="text-sm text-gray-600">مرحباً، {user?.username}</p>
+            </div>
+            <button
+              onClick={logout}
+              className="px-4 py-2 text-sm text-gray-600 hover:text-gray-800"
+            >
+              تسجيل الخروج
+            </button>
           </div>
-          <button
-            onClick={logout}
-            className="px-4 py-2 text-sm text-gray-600 hover:text-gray-800"
-          >
-            تسجيل الخروج
-          </button>
+          
+          {/* Navigation */}
+          <div className="flex gap-2">
+            <button
+              onClick={() => window.location.href = '/'}
+              className="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg font-medium text-sm"
+            >
+              المهام اليومية
+            </button>
+            <button
+              onClick={() => window.location.href = '/completed'}
+              className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium text-sm"
+            >
+              سجل الإنجاز
+            </button>
+          </div>
         </div>
       </header>
 
