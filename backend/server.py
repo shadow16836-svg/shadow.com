@@ -509,6 +509,78 @@ async def add_task_to_project(
     
     return {"message": "تمت إضافة المهمة للمشروع بنجاح"}
 
+# ==================== Analytics Routes ====================
+
+@api_router.get("/analytics/summary")
+async def get_analytics_summary(current_user: User = Depends(get_current_user)):
+    # Get all completed tasks
+    all_completed = await db.tasks.find({
+        "user_id": current_user.id,
+        "status": "completed",
+        "is_deleted": False
+    }, {"_id": 0}).to_list(10000)
+    
+    # Get all focus sessions
+    all_sessions = await db.focus_sessions.find({
+        "user_id": current_user.id
+    }, {"_id": 0}).to_list(10000)
+    
+    # Calculate total focus time
+    total_focus_minutes = sum(
+        session.get('duration_minutes', 0)
+        for session in all_sessions
+        if session.get('duration_minutes')
+    )
+    
+    # Today's stats
+    today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    today_end = today_start + timedelta(days=1)
+    
+    today_completed = [
+        task for task in all_completed
+        if task.get('completed_at') and 
+        isinstance(task['completed_at'], str) and
+        today_start <= datetime.fromisoformat(task['completed_at']) < today_end
+    ]
+    
+    today_sessions = [
+        session for session in all_sessions
+        if session.get('start_time') and
+        isinstance(session['start_time'], str) and
+        today_start <= datetime.fromisoformat(session['start_time']) < today_end
+    ]
+    
+    today_focus_minutes = sum(
+        session.get('duration_minutes', 0)
+        for session in today_sessions
+        if session.get('duration_minutes')
+    )
+    
+    # Week stats
+    week_start = today_start - timedelta(days=today_start.weekday())
+    week_completed = [
+        task for task in all_completed
+        if task.get('completed_at') and
+        isinstance(task['completed_at'], str) and
+        datetime.fromisoformat(task['completed_at']) >= week_start
+    ]
+    
+    # Color distribution
+    color_stats = {}
+    for task in all_completed:
+        color = task.get('color_tag', 'blue')
+        color_stats[color] = color_stats.get(color, 0) + 1
+    
+    return {
+        "total_completed": len(all_completed),
+        "total_focus_hours": round(total_focus_minutes / 60, 1),
+        "today_completed": len(today_completed),
+        "today_focus_minutes": today_focus_minutes,
+        "week_completed": len(week_completed),
+        "color_distribution": color_stats,
+        "avg_daily_tasks": round(len(all_completed) / max(1, (datetime.now(timezone.utc) - datetime.fromisoformat(current_user.created_at.isoformat() if isinstance(current_user.created_at, datetime) else current_user.created_at)).days + 1), 1)
+    }
+
 # Include the router in the main app
 app.include_router(api_router)
 
