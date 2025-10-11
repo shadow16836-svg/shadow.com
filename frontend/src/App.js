@@ -5,6 +5,7 @@ import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import AuthPage from "./pages/AuthPage";
 import HomePage from "./pages/HomePage";
 import CompletedPage from "./pages/CompletedPage";
+import AnalyticsPage from "./pages/AnalyticsPage";
 
 const PrivateRoute = ({ children }) => {
   const { user, loading } = useAuth();
