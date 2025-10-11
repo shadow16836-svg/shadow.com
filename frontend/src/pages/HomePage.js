@@ -118,18 +118,24 @@ const HomePage = () => {
           </div>
           
           {/* Navigation */}
-          <div className="flex gap-2">
+          <div className="flex gap-2 overflow-x-auto">
             <button
               onClick={() => window.location.href = '/'}
-              className="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg font-medium text-sm"
+              className="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg font-medium text-sm whitespace-nowrap"
             >
               المهام اليومية
             </button>
             <button
               onClick={() => window.location.href = '/completed'}
-              className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium text-sm"
+              className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium text-sm whitespace-nowrap"
             >
               سجل الإنجاز
+            </button>
+            <button
+              onClick={() => window.location.href = '/analytics'}
+              className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium text-sm whitespace-nowrap"
+            >
+              التحليلات
             </button>
           </div>
         </div>
